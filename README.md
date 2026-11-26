@@ -68,10 +68,6 @@ scripts/franky.sh 'make perfil >/dev/null; ./barenn_cuda_perfil > /dev/null'   #
 scripts/franky.sh './scripts/escala.sh "1 18 72 576"'                         # v1.6
 ```
 
-| Ambiente | CPU | GPU | Compilador |
-|---|---|---|---|
-| Notebook | i7-10750H (6C/12T), 31 GB | – | g++ 11.4, Ubuntu 22.04 |
-| Franky `compute20`–`23` | i9-14900 (8 núcleos via SLURM), 62 GB | RTX A1000 8 GB (sm_86, 18 SMs, PCIe x8) | g++ 14.2, CUDA 12.8 |
 
 Flags finais: CPU `-std=c++17 -O3 -march=native -ffp-contract=off -fopenmp`; GPU `-O3 -arch=sm_86 --fmad=false`. Desliguei a contração em FMA de propósito, para manter a saída idêntica ao legado (ver [#7](https://github.com/KauaFigueira/awful-barenn/issues/7)).
 
